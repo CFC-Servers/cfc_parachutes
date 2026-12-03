@@ -127,6 +127,23 @@ function CFC_Parachute.DamageParachute( ent, damage )
     ent:EmitSound( "physics/cardboard/cardboard_box_impact_bullet1.wav", 75, 100, 1 )
 end
 
+-- SWEP.parachuteDamage adds fixed damage to an open parachute per successful damage event.
+hook.Add( "PostEntityTakeDamage", "CFC_Parachute_WeaponDamage", function( ent, dmgInfo, wasDamageTaken )
+    if not wasDamageTaken or not IsValid( ent ) then return end
+    if not ent:GetNWBool( "CFC_Parachute_Open" ) then return end
+
+    local weapon = dmgInfo:GetWeapon()
+    if not IsValid( weapon ) then
+        weapon = dmgInfo:GetInflictor()
+    end
+    if not IsValid( weapon ) or not weapon:IsWeapon() then return end
+
+    local damage = weapon.parachuteDamage
+    if type( damage ) ~= "number" or damage ~= damage or damage <= 0 or damage == math.huge then return end
+
+    CFC_Parachute.DamageParachute( ent, damage )
+end )
+
 function CFC_Parachute.OpenParachute( ent )
     if not IsValid( ent ) or ent:IsWorld() then return end
     if ent:GetNWBool( "CFC_Parachute_Open" ) then return end
