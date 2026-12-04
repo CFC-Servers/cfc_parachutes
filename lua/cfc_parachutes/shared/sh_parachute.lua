@@ -128,7 +128,7 @@ local function addHorizontalVel( ply, vel, timeMult )
     end
 
     if SERVER and vel:Length2D() > cvHorizontalSpeedLimit + cvHorizontalSpeedLimitDamageGrace then
-        CFC_Parachute.DamageParachute( ply, 1 )
+        CFC_Parachute.DamageParachute( ply, timeMult * 66 )
     end
 
     return limitHorizontalVel( vel, timeMult )
@@ -138,7 +138,7 @@ end
 function CFC_Parachute._ApplyEntityChuteForces( ent )
     if not SERVER or ent:GetMoveType() ~= MOVETYPE_VPHYSICS then return end
 
-    local timeMult = engine.TickInterval()
+    local timeMult = FrameTime()
     local damaged = false
 
     for i = 0, ent:GetPhysicsObjectCount() - 1 do
@@ -149,7 +149,7 @@ function CFC_Parachute._ApplyEntityChuteForces( ent )
             local vel = Vector( originalVel )
 
             if not damaged and vel:Length2D() > cvHorizontalSpeedLimit + cvHorizontalSpeedLimitDamageGrace then
-                CFC_Parachute.DamageParachute( ent, 1 )
+                CFC_Parachute.DamageParachute( ent, timeMult * 66 )
                 damaged = true
                 if not ent:GetNWBool( "CFC_Parachute_Open" ) then return end
             end
