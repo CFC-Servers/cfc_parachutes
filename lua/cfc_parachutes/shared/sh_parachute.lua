@@ -8,6 +8,8 @@ local cvHandling
 
 local cvHorizontalSpeedLimitDamageGrace
 
+local tickrate = 1 / engine.TickInterval()
+
 local function setupConVars()
     local FALL_SPEED = GetConVar( "cfc_parachute_fall_speed" )
     local FALL_LERP = GetConVar( "cfc_parachute_fall_lerp" )
@@ -128,7 +130,7 @@ local function addHorizontalVel( ply, vel, timeMult )
     end
 
     if SERVER and vel:Length2D() > cvHorizontalSpeedLimit + cvHorizontalSpeedLimitDamageGrace then
-        CFC_Parachute.DamageParachute( ply, timeMult * 66 )
+        CFC_Parachute.DamageParachute( ply, timeMult * tickrate )
     end
 
     return limitHorizontalVel( vel, timeMult )
@@ -149,7 +151,7 @@ function CFC_Parachute._ApplyEntityChuteForces( ent )
             local vel = Vector( originalVel )
 
             if not damaged and vel:Length2D() > cvHorizontalSpeedLimit + cvHorizontalSpeedLimitDamageGrace then
-                CFC_Parachute.DamageParachute( ent, timeMult * 66 )
+                CFC_Parachute.DamageParachute( ent, timeMult * tickrate )
                 damaged = true
                 if not ent:GetNWBool( "CFC_Parachute_Open" ) then return end
             end
