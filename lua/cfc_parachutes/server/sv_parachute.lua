@@ -118,6 +118,10 @@ function CFC_Parachute.DamageParachute( ent, damage )
     local state = ent.cfcParachuteState
     if not state or not ent:GetNWBool( "CFC_Parachute_Open" ) then return end
 
+    if ent:IsPlayer() and ent:GetVelocity().z > 0 then
+        damage = damage * 2
+    end
+
     state.health = state.health - damage
     if state.health > 0 then return end
 
